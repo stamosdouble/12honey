@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12Honey Owner's Manual</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1f23; --muted: #5b6570; --bg: #ffffff; --accent: #b3560a; --line: #d9dde1; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8ecef; --muted: #a3adb6; --bg: #10201a; --accent: #ffa733; --line: #2c4038; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 16px 64px; }
+  h1 { font-size: 32px; margin: 0 0 4px; }
+  h2 { font-size: 22px; margin: 36px 0 8px; }
+  h3 { font-size: 18px; margin: 24px 0 6px; }
+  .muted { color: var(--muted); }
+  a { color: var(--accent); }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 15px; display: block; overflow-x: auto; }
+  th, td { border: 1px solid var(--line); padding: 6px 9px; text-align: left; vertical-align: top; }
+  code { font: 15px ui-monospace, Menlo, monospace; }
+</style>
+</head>
+<body>
+<main>
+<p><a href="index.html">12Honey support</a></p>
+<h1>12Honey Owner's Manual</h1>
+<p>12Honey is a twelve-bit drum sampler and sequencer for iPad. It is laid out and operated like the<br>
+sampling drum machines of the late 1980s: you choose a function by pressing a key and typing its number,<br>
+and a two-line display tells you what it wants next.</p>
+<p>This manual covers what 12Honey does. Functions that needed hardware an iPad doesn't have (a disk drive,<br>
+sync sockets, a trigger output, separate output sockets) are not in the app and are not described here.</p>
+<hr>
+<h2>1. A quick start</h2>
+<ol>
+<li><strong>Play.</strong> Tap the eight pads along the bottom. Eight demo drum sounds are loaded the first time.</li>
+<li><strong>Change a sound.</strong> Move the slider above a pad. With the <strong>Tune/Decay</strong> light on, it tunes the sound<br>
+(or sets its decay); with the <strong>Mix</strong> light on, it sets how loud the sound is.</li>
+<li><strong>Record a beat.</strong> Press <strong>Record/Edit</strong>, then <strong>Run/Stop</strong>. Play the pads in time with the click. The<br>
+pattern loops, so add a sound on each pass. Press <strong>Run/Stop</strong> to finish, and again to hear it.</li>
+<li><strong>Sample your own sound.</strong> Press <strong>Sample</strong>, press <strong>9</strong>, and make a noise. Press <strong>Sample</strong> again to<br>
+leave. Your sound is on the pad named on the display.</li>
+</ol>
+<p>Everything is saved as you go and comes back the next time you open the app.</p>
+<hr>
+<h2>2. The panel</h2>
+<p><strong>Top row: Set-up, Disk, Sample.</strong> Each key opens the list of functions printed beside it. Press the key<br>
+(its light comes on), then type the function's number on the keypad. Set-up numbers have two digits;<br>
+Disk and Sample numbers have one. Press the key again to leave.</p>
+<p><strong>Programming.</strong> A key that switches between <strong>Song</strong> and <strong>Segment</strong>, and eight keys beside it. Each of<br>
+the eight does the job printed below it in segment mode and the job printed above it in song mode.</p>
+<p><strong>Performance.</strong> Eight sliders, each over a pad. To the left, three lights (<strong>Tune/Decay</strong>, <strong>Mix</strong>,<br>
+<strong>Multi Mode</strong>) and the key that switches what the sliders do. At the bottom left, the bank lights<br>
+<strong>A B C D</strong> and the key that steps through them.</p>
+<p><strong>Master Control</strong> (right side).</p>
+<ul>
+<li><strong>Display:</strong> two lines of text, with the selected sound's shape or the input level under them.</li>
+<li><strong>Tempo, ◀, ▶, Enter.</strong></li>
+<li><strong>Keypad:</strong> 0 to 9. When the display asks Yes or No, <strong>9 is Yes</strong> and <strong>7 is No</strong>.</li>
+<li><strong>Mix Volume:</strong> the level of all the sounds together.</li>
+<li><strong>Metronome Vol:</strong> the level of the click.</li>
+<li><strong>Master Volume</strong> (orange): the final output level. The middle is normal; the top is 12 dB louder, with a<br>
+limiter after it so the extra level cannot distort.</li>
+<li><strong>Tap/Repeat, Run/Stop, Record/Edit.</strong></li>
+</ul>
+<p><strong>Getting out of anything.</strong> <strong>Enter</strong> finishes the function you are in. Pressing a function's own key<br>
+again also leaves it. Pressing a lit Set-up, Disk or Sample key closes that section.</p>
+<h3>The normal display</h3>
+<pre class="notranslate"><code class="notranslate">Seg 00   120.0
+A1 Kick   T +0
+</code></pre>
+<p>The top line is the segment (or song) and the tempo. The bottom line is the selected sound and what its<br>
+slider is set to: <code class="notranslate">T</code> for tuning, <code class="notranslate">D</code> for decay, <code class="notranslate">M</code> for mix.</p>
+<hr>
+<h2>3. Sounds, banks and memory</h2>
+<ul>
+<li>There are <strong>32 sounds</strong>, in four banks of eight: A1 to A8, B1 to B8, C1 to C8, D1 to D8. The bank key<br>
+steps through the banks.</li>
+<li>The <strong>selected sound</strong> is the last pad you hit. The display and most functions work on it.</li>
+<li>Memory holds <strong>ten seconds</strong> of sound, 2.5 seconds for each bank. No single sound can be longer than<br>
+2.5 seconds.</li>
+<li>Sounds are stored at 26 kHz in 12 bits. That, the filters and the way tuning works are what give the<br>
+machine its character: drums come out thick, and a sound tuned down gets darker and grainier.</li>
+</ul>
+<h3>Output channels</h3>
+<p>Each sound plays through one of eight channels. A channel plays one sound at a time, so a new sound on a<br>
+channel cuts off the one before it. Put a closed and an open hi-hat on the same channel and the closed<br>
+one will choke the open one.</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Channels</th>
+<th>What they do to the sound</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 and 2</td>
+<td>A filter that is open as the sound starts and closes over a few tenths of a second. Good for kicks and bass.</td>
+</tr>
+<tr>
+<td>3 to 6</td>
+<td>A fixed filter each, getting brighter from 3 to 6.</td>
+</tr>
+<tr>
+<td>7 and 8</td>
+<td>No filter. The brightest.</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>Set a sound's channel with <strong>Set-up 17</strong>.</p>
+<hr>
+<h2>4. Playing</h2>
+<h3>The sliders</h3>
+<p>Press the key under the three Performance lights to switch the sliders between two jobs.</p>
+<ul>
+<li><strong>Tune/Decay.</strong> Each sound's slider either tunes it or sets its decay, never both. <strong>Set-up 18</strong> chooses<br>
+which for each sound.
+<ul>
+<li><em>Tune</em> moves in whole semitones, from eight down to seven up.</li>
+<li><em>Decay</em> has 32 positions. At the top the sound plays in full; lower down it holds briefly and then<br>
+fades away in steps.</li>
+</ul>
+</li>
+<li><strong>Mix.</strong> Sixteen positions, shown as 00 to 15. 00 is silent and 15 is full level.</li>
+</ul>
+<h3>Multi Pitch and Multi Level</h3>
+<ul>
+<li><strong>Set-up 11, Multi Pitch.</strong> Press a pad. That one sound is now spread across all eight pads at eight<br>
+pitches, highest on the left, two semitones apart.</li>
+<li><strong>Set-up 12, Multi Level.</strong> Press a pad. That sound is spread across the eight pads at eight loudness<br>
+levels, softest on the left.</li>
+<li><strong>Set-up 13, Exit Multi.</strong> Answer Yes to go back to eight different sounds.</li>
+</ul>
+<p>The Multi Mode light is on while either is in use.</p>
+<h3>Dynamic buttons</h3>
+<p><strong>Set-up 14.</strong> Answer Yes and the pads respond to where you hit them: louder near the top edge, softer<br>
+near the bottom. Answer No and every hit is full level.</p>
+<h3>Repeat</h3>
+<p>Hold <strong>Tap/Repeat</strong> and hold a pad. The sound repeats in time, at the Auto Correct value. Useful for<br>
+hi-hat runs and rolls.</p>
+<hr>
+<h2>5. Set-up functions</h2>
+<p>Press <strong>Set-up</strong>, then type the two-digit number.</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>No.</th>
+<th>Function</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11</td>
+<td>Multi Pitch</td>
+<td>Press the sound to spread across the pads.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Multi Level</td>
+<td>Press the sound to spread across the pads.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Exit Multi</td>
+<td>Yes or No.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Dynamic Buttons</td>
+<td>Yes or No.</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Define Mix</td>
+<td>Type 1 to 8, then Enter. Stores the eight Mix slider settings and channel assignments as that mix.</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Select Mix</td>
+<td>Type 1 to 8, then Enter. Brings a stored mix back.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Channel Assign</td>
+<td>Press a sound, type its channel (1 to 8), then Enter.</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Decay/Tune Select</td>
+<td>Press a sound, then 1 for Tune or 2 for Decay. Enter when done.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Loop/Truncate</td>
+<td>See below.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Delete Sound</td>
+<td>Press a sound, then Yes. Its memory is freed.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>1st Song Step</td>
+<td>Type the step a song should start from, then Enter.</td>
+</tr>
+<tr>
+<td>22</td>
+<td>MIDI Parameters</td>
+<td>Shows whether a MIDI input is connected.</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Special</td>
+<td>Opens the Special list (section 6).</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h3>Loop/Truncate (Set-up 19)</h3>
+<p>Works on the selected sound. The first six sliders take on new jobs, named under each one:</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Slider</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1, 2</td>
+<td>Where the sound starts: coarse, then fine.</td>
+</tr>
+<tr>
+<td>3, 4</td>
+<td>Where the sound ends: coarse, then fine.</td>
+</tr>
+<tr>
+<td>5, 6</td>
+<td>Loop length, measured back from the end: coarse, then fine. Zero is no loop.</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>Play the pad as you adjust. The display shows the start and end points and the loop length, and the<br>
+sound's shape is drawn under them. A looped sound plays for as long as the pad is held.</p>
+<p>Press <strong>Enter</strong>. The display asks whether to make the change permanent. <strong>Yes</strong> keeps the new settings;<br>
+<strong>No</strong> puts the sound back as it was.</p>
+<hr>
+<h2>6. Special functions</h2>
+<p>Press <strong>Set-up</strong>, type <strong>23</strong>. Then type a Special number, or step through the list with <strong>◀ ▶</strong> or<br>
+slider 1 and press <strong>Enter</strong>.</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>No.</th>
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11</td>
+<td>Catalog</td>
+<td>Lists the sounds in memory. Slider 1 or the arrows step through them.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Clear All Memory</td>
+<td>Removes every sound and every sequence. Asks "REALLY?" first.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Memory Remaining</td>
+<td>Shows how much sequence memory and how many seconds of sound memory are left.</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Clear Sound Memory</td>
+<td>Removes every sound. Sequences stay.</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Clear Sequences</td>
+<td>Removes every segment and song. Sounds stay.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Copy Sound</td>
+<td>Press the sound to copy, then the pad to copy it to, then Yes.</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Swap Sounds</td>
+<td>Press two sounds, then Yes. They change places.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Default Decay</td>
+<td>Slider 1 sets the decay of every sound whose own slider is set to Tune.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Init Decay/Tune</td>
+<td>Press a sound. Slider 1 sets whichever of tune and decay its own slider does <em>not</em> control.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Name Sound</td>
+<td>Press a sound. Slider 1 picks a letter; the arrows move along the name (12 characters).</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Dynamic Allocation</td>
+<td>Yes or No. When on, a sound on a busy channel may borrow the channel paired with it, so fewer sounds are cut off.</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Reverse Sound</td>
+<td>Press a sound, then Yes. It plays backwards. Do it again to turn it back.</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h3>12Honey's own additions</h3>
+<p>These are not on the machines 12Honey is modelled on.</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>No.</th>
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>26</td>
+<td>Output Jack</td>
+<td>Slider 1 pulls the output plug part of the way out, which thins and dirties the sound. Yes or No sets whether the level is trimmed to match.</td>
+</tr>
+<tr>
+<td>27</td>
+<td>10 s Memory</td>
+<td>Yes keeps the ten-second limit. No lifts it to two minutes.</td>
+</tr>
+<tr>
+<td>28</td>
+<td>Speed Up 1.35x</td>
+<td>Press a sound, then Yes. The sound is stored faster and shorter, to be tuned back down. Saves memory at the cost of grit.</td>
+</tr>
+<tr>
+<td>29</td>
+<td>Load Speed</td>
+<td>The arrows choose how fast files are loaded: 1x, 33/45 or 1.5x. See "Fitting more in" in section 7.</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Output Hiss</td>
+<td>Yes adds a faint hiss to the output. Off unless you turn it on.</td>
+</tr>
+<tr>
+<td>31</td>
+<td>Panel Finish</td>
+<td>The arrow keys step through the three finishes: Gum, Amber and Bone. Only the colours and lettering change. The choice is kept.</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<hr>
+<h2>7. Sampling</h2>
+<p>Press <strong>Sample</strong>. The audio input opens (the app asks for the microphone the first time) and the display<br>
+shows the input level as a moving bar. Sampling goes to the first empty sound unless you choose another.</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>No.</th>
+<th>Function</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>VU Mode</td>
+<td>Back to the level display.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Assign Voice</td>
+<td>Press the pad to sample to. Enter, then type an output channel (1 to 8) and Enter again.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Level</td>
+<td>The arrows choose the input gain: +0, +20 or +40 dB.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Threshold</td>
+<td>Slider 1 sets how loud the input must get before sampling starts.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Sample Length</td>
+<td>Slider 1 or the arrows set the length, from 0.1 to 2.5 seconds. The display shows how much room is left.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Resample</td>
+<td>Arms sampling again, to replace the take you just made.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Arm Sampling</td>
+<td>Waits. Sampling starts by itself when the input passes the threshold.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Force Sampling</td>
+<td>Starts sampling at once.</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>The <strong>Gain</strong> knob under the Sample key trims the input level.</p>
+<p><strong>To take a sample:</strong></p>
+<ol>
+<li>Press <strong>Sample</strong>. Play the source and watch the level. Set the gain with <strong>3</strong> and the Gain knob so<br>
+the loudest part comes close to the top without sitting there.</li>
+<li>Press <strong>5</strong> and set the length. Shorter samples leave more memory.</li>
+<li>Press <strong>7</strong>, then play the sound. Or press <strong>9</strong> and play it straight away.</li>
+<li>The display reports <strong>Sample is good</strong> or <strong>Sample Overload</strong>. If it overloaded, turn the gain down<br>
+and press <strong>6</strong> to try again.</li>
+<li>Press <strong>Sample</strong> to leave. Hit the pad to hear the result.</li>
+</ol>
+<p>Press <strong>Enter</strong> while armed or sampling to cancel.</p>
+<h3>Loading a file instead</h3>
+<p>Press <strong>Disk</strong>, then <strong>6</strong>. Press the pad to load to, and choose an audio file. The file is mixed to mono,<br>
+passed through the same input filter as a live sample, and stored in the machine's format.</p>
+<p>If the display says <strong>Sound cut short to fit memory</strong>, the file was longer than the room left in that<br>
+bank (2.5 seconds at most). To fix it, use a shorter file, delete other sounds in the same bank<br>
+(<strong>Set-up 20</strong>), load to a pad in an emptier bank, or use one of the methods below.</p>
+<h3>Fitting more in</h3>
+<p>The old trick was to play a record too fast while sampling it, then tune the sample back down. It uses<br>
+less memory and adds the gritty tone the trick is known for. 12Honey has it built in two ways:</p>
+<ul>
+<li><strong>Before loading:</strong> <strong>Special 29, Load Speed.</strong> Set it to 33/45 or 1.5x. Files are then loaded sped up<br>
+and the pad is tuned down to put the pitch back, to the nearest semitone.</li>
+<li><strong>After loading:</strong> <strong>Special 28, Speed Up 1.35x</strong>, on a sound already in memory.</li>
+</ul>
+<h3>After sampling</h3>
+<ul>
+<li>Trim the start and end, or loop it: <strong>Set-up 19</strong>.</li>
+<li>Name it: <strong>Special 21</strong>.</li>
+<li>Choose its channel: <strong>Set-up 17</strong>.</li>
+<li>Choose whether its slider tunes or decays: <strong>Set-up 18</strong>.</li>
+</ul>
+<hr>
+<h2>8. Disk</h2>
+<p>There is no disk drive. Sounds, settings and sequences are kept on the iPad and saved automatically.</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>No.</th>
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Save Sequences</td>
+<td>Saves now.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Save Sounds</td>
+<td>Saves now.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Load Sound #</td>
+<td>Loads an audio file to a pad (section 7).</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Cat. Sequences</td>
+<td>Lists the segments that have notes in them, with a count of hits. Slider 1 or the arrows step through.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Cat. Sounds</td>
+<td>Lists the sounds in memory.</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<hr>
+<h2>9. Segments</h2>
+<p>A <strong>segment</strong> is a pattern: a number of bars that loops. There are 100, numbered 00 to 99. Make sure the<br>
+<strong>Segment</strong> light is on; if <strong>Song</strong> is lit, press the key between them.</p>
+<h3>Choosing a segment</h3>
+<p>From the normal display, type two digits or use <strong>◀ ▶</strong>. If a segment is playing, the one you choose<br>
+starts when the current one reaches its end.</p>
+<h3>Tempo</h3>
+<p>Press <strong>Tempo</strong>. Then any of:</p>
+<ul>
+<li><strong>◀ ▶</strong> to change it one beat per minute at a time.</li>
+<li>Slider 1.</li>
+<li>Four digits, with the last as tenths: <code class="notranslate">0955</code> is 95.5.</li>
+<li>Tap <strong>Tap/Repeat</strong> in time.</li>
+</ul>
+<p>The range is 40 to 240. Press <strong>Tempo</strong> or <strong>Enter</strong> to finish.</p>
+<h3>Recording</h3>
+<ol>
+<li>Press <strong>Record/Edit</strong> (its light comes on), then <strong>Run/Stop</strong>. The display shows <code class="notranslate">Rec</code> with the bar<br>
+and beat, and the click plays.</li>
+<li>Play the pads. Each hit is moved to the nearest Auto Correct step. The segment loops and you hear what<br>
+you have recorded so far.</li>
+<li>Press <strong>Run/Stop</strong> to stop.</li>
+</ol>
+<p>While it is running, <strong>Record/Edit</strong> drops in and out of recording without stopping, so you can rehearse a<br>
+part and then record it. Holding Record/Edit while pressing Run/Stop also starts a recording.</p>
+<p>To take out mistakes while recording, hold <strong>Erase</strong> and hold a pad: that sound's notes are removed as<br>
+they go by.</p>
+<h3>The eight segment keys</h3>
+<p>Most of these need the sequencer stopped. The display says <strong>Stop first</strong> if it isn't.</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Key</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Metronome</strong></td>
+<td>The arrows choose how often the click sounds, from quarter notes to 32nd-note triplets, or Off.</td>
+</tr>
+<tr>
+<td><strong>Swing</strong></td>
+<td>The arrows choose 50 (none), 54, 58, 63, 67 or 71 percent. Swing delays every second step of the Auto Correct grid.</td>
+</tr>
+<tr>
+<td><strong>Copy</strong></td>
+<td>Copies a segment. Type the segment to copy from and press Enter (Enter alone means the current one), then the segment to copy to. Copying a segment onto itself asks how many times to play it, and makes it that many times longer.</td>
+</tr>
+<tr>
+<td><strong>Time Sig</strong></td>
+<td>For an empty segment only. Set the beats in a bar (1 to 99), Enter, then choose the beat with the arrows (4, 8, 16 or 32), Enter.</td>
+</tr>
+<tr>
+<td><strong>Segment Length</strong></td>
+<td>Set the number of bars, Enter, then any extra beats, Enter. Shortening a segment that has notes asks you to confirm. To lengthen one that has notes, use Copy.</td>
+</tr>
+<tr>
+<td><strong>Erase</strong></td>
+<td>Stopped: type a segment number to clear the whole segment, or press a pad to remove just that sound from the current segment. Either asks Yes or No.</td>
+</tr>
+<tr>
+<td><strong>Auto Correct</strong></td>
+<td>The arrows choose the grid your hits are moved to: quarter notes to 32nd-note triplets, or HiRes for no correction. This one can be changed while playing.</td>
+</tr>
+<tr>
+<td><strong>Step Program</strong></td>
+<td>See below.</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h3>Step Program</h3>
+<p>A way to build a pattern one step at a time, without playing in time.</p>
+<ol>
+<li>Set <strong>Auto Correct</strong> to the step size you want.</li>
+<li>Press <strong>Step Program</strong>. The display shows the bar, beat and position, and under it the sounds on that<br>
+step.</li>
+<li><strong>◀ ▶</strong> move from step to step.</li>
+<li>Press a pad to put its sound on the step. Press it again to take it off. Holding <strong>Erase</strong> and<br>
+pressing a pad also removes it.</li>
+<li>Press <strong>Step Program</strong> or <strong>Enter</strong> to finish.</li>
+</ol>
+<hr>
+<h2>10. Songs</h2>
+<p>A <strong>song</strong> is a list of steps, played in order. Most steps are segments; others repeat a section, change<br>
+the tempo or the mix, or say what happens at the end. There are 100 songs.</p>
+<p>Press the <strong>Song/Segment</strong> key so the <strong>Song</strong> light is on. Type two digits or use the arrows to choose a<br>
+song. <strong>Run/Stop</strong> plays it.</p>
+<h3>Building a song</h3>
+<ol>
+<li>Press <strong>Record/Edit</strong>. The display shows <code class="notranslate">Song 00 Edit</code> and the step you are on.</li>
+<li>Type a segment number (two digits). It is added as a step and the display moves to the next.</li>
+<li>Carry on adding segments. Use the keys below for anything else.</li>
+<li>Press <strong>Record/Edit</strong> again to finish.</li>
+</ol>
+<p><strong>◀ ▶</strong> move through the steps. Typing over a step replaces it.</p>
+<p>In song mode the Programming keys take the names printed <em>above</em> them:</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Key</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Repeat</strong></td>
+<td>Marks the start of a section to repeat. Later, press it again to mark the end; type how many times to play the section and press Enter.</td>
+</tr>
+<tr>
+<td><strong>Sub Song</strong></td>
+<td>Type a song number and Enter. That song plays here, then this one carries on.</td>
+</tr>
+<tr>
+<td><strong>End</strong></td>
+<td>Says what happens at the end. Press End again to stop there; press Repeat to loop the song; or type a song number to go on to another song.</td>
+</tr>
+<tr>
+<td><strong>Insert</strong></td>
+<td>The next step you enter is put in before the step shown, instead of replacing it.</td>
+</tr>
+<tr>
+<td><strong>Delete</strong></td>
+<td>Removes the step shown.</td>
+</tr>
+<tr>
+<td><strong>Tempo Change</strong></td>
+<td>Press 1 to speed up or 2 to slow down. Then type four digits: how many beats per minute, and over how many beats (up to 32). Enter.</td>
+</tr>
+<tr>
+<td><strong>Mix Change</strong></td>
+<td>Type 1 to 8 and Enter. The song switches to that stored mix when it reaches this step.</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>The first Programming key has no job in song mode.</p>
+<p>To start a song part-way through, set the step with <strong>Set-up 21</strong>.</p>
+<hr>
+<h2>11. MIDI and other apps</h2>
+<ul>
+<li><strong>MIDI in.</strong> A connected MIDI keyboard or pad controller plays the sounds. Notes 36 to 67 play A1 to D8<br>
+in order, and how hard you play sets the level. There is no MIDI out and no clock sync.</li>
+<li><strong>Audio Unit.</strong> 12Honey also appears as an instrument inside other music apps that host Audio Units,<br>
+under the name "Gumleaf: 12Honey". The host plays it by MIDI and saves its sounds with the project.<br>
+Inside a host there is no sampling from the input (load files instead), the sequencer does not follow<br>
+the host's tempo, and the Multi modes do not apply to notes from the host.</li>
+</ul>
+<hr>
+<h2>12. Messages</h2>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Message</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stop first</td>
+<td>That function needs the sequencer stopped. Press Run/Stop.</td>
+</tr>
+<tr>
+<td>Press Record/Edit</td>
+<td>You pressed a song key without being in song edit.</td>
+</tr>
+<tr>
+<td>No function <em>n</em> / No Special <em>n</em></td>
+<td>There is no function with that number.</td>
+</tr>
+<tr>
+<td>Sample Overload</td>
+<td>The input was too loud. Turn the gain down and sample again.</td>
+</tr>
+<tr>
+<td>Sound cut short to fit memory</td>
+<td>The file didn't fit in the bank. See section 7.</td>
+</tr>
+<tr>
+<td>There is no memory left for this pad</td>
+<td>The pad's bank is full. Delete a sound in the same bank.</td>
+</tr>
+<tr>
+<td>Use Copy to Lengthen Segment</td>
+<td>A segment with notes can only be lengthened by copying it onto itself.</td>
+</tr>
+<tr>
+<td>Time Signature: Erase Seg first</td>
+<td>The time signature can only be set on an empty segment.</td>
+</tr>
+<tr>
+<td>Song <em>nn</em> is empty</td>
+<td>The song has no steps to play.</td>
+</tr>
+<tr>
+<td>Mix <em>n</em> is empty</td>
+<td>Nothing has been stored in that mix yet.</td>
+</tr>
+<tr>
+<td>No input here. Load a file.</td>
+<td>Sampling is not available inside another app.</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<hr>
+<h2>13. Specifications</h2>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sounds</td>
+<td>32, in four banks of eight</td>
+</tr>
+<tr>
+<td>Sample format</td>
+<td>12-bit, 26.04 kHz, mono</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>10 seconds (2.5 per bank); 2 minutes with the limit lifted</td>
+</tr>
+<tr>
+<td>Longest sound</td>
+<td>2.5 seconds</td>
+</tr>
+<tr>
+<td>Output channels</td>
+<td>8, mixed to one stereo output</td>
+</tr>
+<tr>
+<td>Tuning</td>
+<td>Whole semitones, eight down to seven up</td>
+</tr>
+<tr>
+<td>Level</td>
+<td>32 steps; 16 positions on the Mix slider</td>
+</tr>
+<tr>
+<td>Mixes</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Segments</td>
+<td>100, each 1 to 99 bars</td>
+</tr>
+<tr>
+<td>Songs</td>
+<td>100</td>
+</tr>
+<tr>
+<td>Tempo</td>
+<td>40 to 240 beats per minute</td>
+</tr>
+<tr>
+<td>Timing</td>
+<td>96 steps to the quarter note</td>
+</tr>
+<tr>
+<td>Auto Correct</td>
+<td>Quarter notes to 32nd-note triplets, or off</td>
+</tr>
+<tr>
+<td>Swing</td>
+<td>50, 54, 58, 63, 67, 71 percent</td>
+</tr>
+<tr>
+<td>MIDI</td>
+<td>In only: notes 36 to 67</td>
+</tr>
+<tr>
+<td>Device</td>
+<td>iPad, landscape</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+</main>
+</body>
+</html>
